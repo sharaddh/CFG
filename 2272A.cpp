@@ -9,39 +9,33 @@ int main() {
         int n, k;
         cin >> n >> k;
 
-        vector<int> a(n);
-        vector<int> posi(n);
+        vector<int> a(n), pos(n);
 
         for (int i = 0; i < n; i++) {
             cin >> a[i];
-            posi[a[i]] = i;
+            pos[a[i]] = i;
         }
 
-        int pos = n - k + 1;
+        int len = n - k + 1;
 
         vector<bool> seen(n + 1, false);
 
-        for (int i = 0; i < pos; i++) {
+        for (int i = 0; i < len; i++) {
             seen[a[i]] = true;
         }
 
         int mex = 0;
+        while (seen[mex]) mex++;
 
-        while (seen[mex]) {
-            mex++;
-        }
-
-        if (mex == pos) {
+        if (mex == len) {
             cout << -1 << '\n';
             continue;
         }
 
-        int j = posi[mex];
+        int j = pos[mex];
         int i = 0;
 
-        while (a[i] < mex) {
-            i++;
-        }
+        while (a[i] < mex) i++;
 
         cout << i + 1 << " " << j + 1 << '\n';
     }
