@@ -1,36 +1,29 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-void solve() {
-    int n;
-    cin >> n;
-
-    int cnt0 = 0, cnt1 = 0, cnt2 = 0;
-
-    for (int i = 0; i < n; i++) {
-        int x;
-        cin >> x;
-
-        if (x == 0) cnt0++;
-        else if (x == 1) cnt1++;
-        else cnt2++;
-    }
-
-    int ans = cnt0 + cnt1 / 3 + cnt2 / 3
-              + min(cnt1 % 3, cnt2 % 3);
-
-    cout << ans << '\n';
-}
-
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
     int t;
     cin >> t;
 
     while (t--) {
-        solve();
+        int n;
+        cin >> n;
+
+        int zero = 0, one = 0, two = 0;
+
+        for (int i = 0; i < n; i++) {
+            int x;
+            cin >> x;
+
+            if (x == 0) zero++;
+            else if (x == 1) one++;
+            else two++;
+        }
+
+        int ans = zero + min(one, two)
+                  + abs(one - two) / 3;
+
+        cout << ans << '\n';
     }
 
     return 0;
